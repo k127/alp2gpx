@@ -126,10 +126,10 @@ def main() -> None:
     # Single-file workflow (backwards compatible).
     if args.summary_only:
         version, header = read_header(Path(args.input))
-        if args.verbose > 0 and version and version <= 3:
-            from .ops import quick_stats_v3, format_summary_line
+        if args.verbose > 0 and version:
+            from .ops import quick_stats_v3, quick_stats_v4, format_summary_line
 
-            stats = quick_stats_v3(Path(args.input))
+            stats = quick_stats_v3(Path(args.input)) if version <= 3 else quick_stats_v4(Path(args.input))
             print(format_summary_line(Path(args.input), stats, args.verbose))
             return
         print(f"{args.input}\tversion={version}\theader={header}")
