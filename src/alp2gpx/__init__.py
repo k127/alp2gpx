@@ -7,6 +7,7 @@ from typing import Optional
 
 from .alp2gpx import alp2gpx
 from .ops import batch_convert, find_tracks, read_header
+from .visualize import render_segments
 
 
 def _default_output(input_path: str) -> str:
@@ -88,6 +89,23 @@ def main() -> None:
         "--accuracy-contours",
         action="store_true",
         help="Emit left/right accuracy contour tracks offset by horizontal accuracy.",
+    )
+    parser.add_argument(
+        "--visualize-segments",
+        action="store_true",
+        help="Render a console bar visualization of segments instead of writing GPX.",
+    )
+    parser.add_argument(
+        "--vis-metric",
+        choices=["points", "accuracy"],
+        default="points",
+        help="Metric for visualization: segment point count or mean accuracy.",
+    )
+    parser.add_argument(
+        "--vis-width",
+        type=int,
+        default=None,
+        help="Width (columns) for visualization; defaults to terminal width.",
     )
     parser.add_argument(
         "-v",
